@@ -1,3 +1,186 @@
+Feature: Add Task to To-Do List # features/add_task.feature:1
+  As a user
+  I want to add tasks to my to-do list
+  So that I can track what I need to do
+  Background:   # features/add_task.feature:6
+
+  Scenario: Add a single task to empty list            # features/add_task.feature:9
+    Given the to-do list is initialized                # features/steps/todo_list_steps.py:9
+    Given the to-do list is empty                      # features/steps/todo_list_steps.py:15
+    When the user adds a task "Buy groceries"          # features/steps/todo_list_steps.py:53
+    Then the to-do list should contain "Buy groceries" # features/steps/todo_list_steps.py:94
+    And the to-do list should not be empty             # features/steps/todo_list_steps.py:101
+
+  Scenario: Add multiple tasks                         # features/add_task.feature:15
+    Given the to-do list is initialized                # features/steps/todo_list_steps.py:9
+    Given the to-do list is empty                      # features/steps/todo_list_steps.py:15
+    When the user adds a task "Buy groceries"          # features/steps/todo_list_steps.py:53
+    And the user adds a task "Pay bills"               # features/steps/todo_list_steps.py:53
+    And the user adds a task "Clean house"             # features/steps/todo_list_steps.py:53
+    Then the to-do list should contain "Buy groceries" # features/steps/todo_list_steps.py:94
+    And the to-do list should contain "Pay bills"      # features/steps/todo_list_steps.py:94
+    And the to-do list should contain "Clean house"    # features/steps/todo_list_steps.py:94
+
+  Scenario: Add task with priority                           # features/add_task.feature:24
+    Given the to-do list is initialized                      # features/steps/todo_list_steps.py:9
+    Given the to-do list is empty                            # features/steps/todo_list_steps.py:15
+    When the user adds a task "Fix bug" with priority "High" # features/steps/todo_list_steps.py:47
+    Then the to-do list should contain "Fix bug"             # features/steps/todo_list_steps.py:94
+
+Feature: Clear To-Do List # features/clear_list.feature:1
+  As a user
+  I want to clear all tasks from my to-do list
+  So that I can start fresh when needed
+  Background:   # features/clear_list.feature:6
+
+  Scenario: Clear list with multiple tasks  # features/clear_list.feature:9
+    Given the to-do list is initialized     # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks     # features/steps/todo_list_steps.py:21
+      | Title         |
+      | Buy groceries |
+      | Pay bills     |
+      | Clean house   |
+    When the user clears the to-do list     # features/steps/todo_list_steps.py:82
+    Then the to-do list should be empty     # features/steps/todo_list_steps.py:107
+    And the task count should be 0          # features/steps/todo_list_steps.py:194
+
+  Scenario: Clear empty list            # features/clear_list.feature:19
+    Given the to-do list is initialized # features/steps/todo_list_steps.py:9
+    Given the to-do list is empty       # features/steps/todo_list_steps.py:15
+    When the user clears the to-do list # features/steps/todo_list_steps.py:82
+    Then the to-do list should be empty # features/steps/todo_list_steps.py:107
+
+  Scenario: Clear and verify task IDs reset  # features/clear_list.feature:24
+    Given the to-do list is initialized      # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks      # features/steps/todo_list_steps.py:21
+      | Title         |
+      | Buy groceries |
+      | Pay bills     |
+    When the user clears the to-do list      # features/steps/todo_list_steps.py:82
+    And the user adds a task "New task"      # features/steps/todo_list_steps.py:53
+    Then the task should have ID 1           # features/steps/todo_list_steps.py:219
+
+Feature: Filter and Retrieve Tasks # features/filter_tasks.feature:1
+  As a user
+  I want to filter tasks by status and retrieve specific tasks
+  So that I can focus on what I need to do
+  Background:   # features/filter_tasks.feature:6
+
+  Scenario: Get pending tasks only                # features/filter_tasks.feature:9
+    Given the to-do list is initialized           # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks           # features/steps/todo_list_steps.py:21
+      | Title         | Status    |
+      | Buy groceries | Pending   |
+      | Pay bills     | Completed |
+      | Clean house   | Pending   |
+    When the user lists pending tasks             # features/steps/todo_list_steps.py:69
+    Then the result should contain 2 tasks        # features/steps/todo_list_steps.py:144
+    And the result should contain "Buy groceries" # features/steps/todo_list_steps.py:150
+    And the result should contain "Clean house"   # features/steps/todo_list_steps.py:150
+    And the result should not contain "Pay bills" # features/steps/todo_list_steps.py:212
+
+  Scenario: Get completed tasks only            # features/filter_tasks.feature:21
+    Given the to-do list is initialized         # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks         # features/steps/todo_list_steps.py:21
+      | Title         | Status    |
+      | Buy groceries | Pending   |
+      | Pay bills     | Completed |
+      | Clean house   | Completed |
+    When the user lists completed tasks         # features/steps/todo_list_steps.py:171
+    Then the result should contain 2 tasks      # features/steps/todo_list_steps.py:144
+    And the result should contain "Pay bills"   # features/steps/todo_list_steps.py:150
+    And the result should contain "Clean house" # features/steps/todo_list_steps.py:150
+
+  Scenario: Get task by ID                          # features/filter_tasks.feature:32
+    Given the to-do list is initialized             # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks             # features/steps/todo_list_steps.py:21
+      | Title         | Priority |
+      | Buy groceries | High     |
+      | Pay bills     | Low      |
+    When the user retrieves the task with ID 1      # features/steps/todo_list_steps.py:88
+    Then the task should have title "Buy groceries" # features/steps/todo_list_steps.py:157
+    And the task should have priority "High"        # features/steps/todo_list_steps.py:164
+
+  Scenario: Search task by title                    # features/filter_tasks.feature:41
+    Given the to-do list is initialized             # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks             # features/steps/todo_list_steps.py:21
+      | Title         |
+      | Buy groceries |
+      | Pay bills     |
+    When the user searches for task "Buy groceries" # features/steps/todo_list_steps.py:200
+    Then the task should be found                   # features/steps/todo_list_steps.py:206
+    And the task should have title "Buy groceries"  # features/steps/todo_list_steps.py:157
+
+Feature: List All Tasks # features/list_tasks.feature:1
+  As a user
+  I want to see all my tasks
+  So that I can review what I need to do
+  Background:   # features/list_tasks.feature:6
+
+  Scenario: List tasks with different priorities  # features/list_tasks.feature:9
+    Given the to-do list is initialized           # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks           # features/steps/todo_list_steps.py:21
+      | Title         | Priority |
+      | Buy groceries | High     |
+      | Pay bills     | Medium   |
+      | Watch movie   | Low      |
+    When the user lists all tasks                 # features/steps/todo_list_steps.py:60
+    Then the output should contain                # features/steps/todo_list_steps.py:113
+      | Title         | Status  |
+      | Buy groceries | Pending |
+      | Pay bills     | Pending |
+      | Watch movie   | Pending |
+
+  Scenario: List empty to-do list       # features/list_tasks.feature:22
+    Given the to-do list is initialized # features/steps/todo_list_steps.py:9
+    Given the to-do list is empty       # features/steps/todo_list_steps.py:15
+    When the user lists all tasks       # features/steps/todo_list_steps.py:60
+    Then the output should be empty     # features/steps/todo_list_steps.py:178
+
+  Scenario: List tasks displays all attributes                 # features/list_tasks.feature:27
+    Given the to-do list is initialized                        # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks                        # features/steps/todo_list_steps.py:21
+      | Title         | Priority |
+      | Buy groceries | High     |
+    When the user lists all tasks                              # features/steps/todo_list_steps.py:60
+    Then the output should contain title, priority, and status # features/steps/todo_list_steps.py:187
+
+Feature: Mark Task as Completed # features/mark_completed.feature:1
+  As a user
+  I want to mark tasks as completed
+  So that I can track my progress
+  Background:   # features/mark_completed.feature:6
+
+  Scenario: Mark single task as completed                             # features/mark_completed.feature:9
+    Given the to-do list is initialized                               # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks                               # features/steps/todo_list_steps.py:21
+      | Title         | Status  |
+      | Buy groceries | Pending |
+    When the user marks task "Buy groceries" as completed             # features/steps/todo_list_steps.py:76
+    Then the to-do list should show task "Buy groceries" as completed # features/steps/todo_list_steps.py:128
+    And the task "Buy groceries" should have status "Completed"       # features/steps/todo_list_steps.py:136
+
+  Scenario: Mark multiple tasks as completed                     # features/mark_completed.feature:17
+    Given the to-do list is initialized                          # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks                          # features/steps/todo_list_steps.py:21
+      | Title         | Status  |
+      | Buy groceries | Pending |
+      | Pay bills     | Pending |
+      | Clean house   | Pending |
+    When the user marks task "Buy groceries" as completed        # features/steps/todo_list_steps.py:76
+    And the user marks task "Pay bills" as completed             # features/steps/todo_list_steps.py:76
+    Then the task "Buy groceries" should have status "Completed" # features/steps/todo_list_steps.py:136
+    And the task "Pay bills" should have status "Completed"      # features/steps/todo_list_steps.py:136
+    And the task "Clean house" should have status "Pending"      # features/steps/todo_list_steps.py:136
+
+  Scenario: Mark already completed task                          # features/mark_completed.feature:29
+    Given the to-do list is initialized                          # features/steps/todo_list_steps.py:9
+    Given the to-do list contains tasks                          # features/steps/todo_list_steps.py:21
+      | Title         | Status    |
+      | Buy groceries | Completed |
+    When the user marks task "Buy groceries" as completed        # features/steps/todo_list_steps.py:76
+    Then the task "Buy groceries" should have status "Completed" # features/steps/todo_list_steps.py:136
+
 Feature: To-Do List Manager # features/todo_list.feature:1
   As a user
   I want to manage my tasks
@@ -8,8 +191,8 @@ Feature: To-Do List Manager # features/todo_list.feature:1
     Given the to-do list is initialized                # features/steps/todo_list_steps.py:9
     Given the to-do list is empty                      # features/steps/todo_list_steps.py:15
     When the user adds a task "Buy groceries"          # features/steps/todo_list_steps.py:53
-    Then the to-do list should contain "Buy groceries" # features/steps/todo_list_steps.py:93
-    And the to-do list should not be empty             # features/steps/todo_list_steps.py:100
+    Then the to-do list should contain "Buy groceries" # features/steps/todo_list_steps.py:94
+    And the to-do list should not be empty             # features/steps/todo_list_steps.py:101
 
   Scenario: List all tasks in the to-do list  # features/todo_list.feature:15
     Given the to-do list is initialized       # features/steps/todo_list_steps.py:9
@@ -17,8 +200,8 @@ Feature: To-Do List Manager # features/todo_list.feature:1
       | Title         | Priority |
       | Buy groceries | High     |
       | Pay bills     | Medium   |
-    When the user lists all tasks             # features/steps/todo_list_steps.py:59
-    Then the output should contain            # features/steps/todo_list_steps.py:112
+    When the user lists all tasks             # features/steps/todo_list_steps.py:60
+    Then the output should contain            # features/steps/todo_list_steps.py:113
       | Title         | Status  |
       | Buy groceries | Pending |
       | Pay bills     | Pending |
@@ -28,9 +211,9 @@ Feature: To-Do List Manager # features/todo_list.feature:1
     Given the to-do list contains tasks                               # features/steps/todo_list_steps.py:21
       | Title         | Status  |
       | Buy groceries | Pending |
-    When the user marks task "Buy groceries" as completed             # features/steps/todo_list_steps.py:75
-    Then the to-do list should show task "Buy groceries" as completed # features/steps/todo_list_steps.py:127
-    And the task "Buy groceries" should have status "Completed"       # features/steps/todo_list_steps.py:135
+    When the user marks task "Buy groceries" as completed             # features/steps/todo_list_steps.py:76
+    Then the to-do list should show task "Buy groceries" as completed # features/steps/todo_list_steps.py:128
+    And the task "Buy groceries" should have status "Completed"       # features/steps/todo_list_steps.py:136
 
   Scenario: Clear the entire to-do list  # features/todo_list.feature:34
     Given the to-do list is initialized  # features/steps/todo_list_steps.py:9
@@ -38,8 +221,8 @@ Feature: To-Do List Manager # features/todo_list.feature:1
       | Title         |
       | Buy groceries |
       | Pay bills     |
-    When the user clears the to-do list  # features/steps/todo_list_steps.py:81
-    Then the to-do list should be empty  # features/steps/todo_list_steps.py:106
+    When the user clears the to-do list  # features/steps/todo_list_steps.py:82
+    Then the to-do list should be empty  # features/steps/todo_list_steps.py:107
 
   Scenario: Get pending tasks                     # features/todo_list.feature:42
     Given the to-do list is initialized           # features/steps/todo_list_steps.py:9
@@ -48,10 +231,10 @@ Feature: To-Do List Manager # features/todo_list.feature:1
       | Buy groceries | Pending   |
       | Pay bills     | Completed |
       | Clean house   | Pending   |
-    When the user lists pending tasks             # features/steps/todo_list_steps.py:68
-    Then the result should contain 2 tasks        # features/steps/todo_list_steps.py:143
-    And the result should contain "Buy groceries" # features/steps/todo_list_steps.py:149
-    And the result should contain "Clean house"   # features/steps/todo_list_steps.py:149
+    When the user lists pending tasks             # features/steps/todo_list_steps.py:69
+    Then the result should contain 2 tasks        # features/steps/todo_list_steps.py:144
+    And the result should contain "Buy groceries" # features/steps/todo_list_steps.py:150
+    And the result should contain "Clean house"   # features/steps/todo_list_steps.py:150
 
   Scenario: Get task by ID                          # features/todo_list.feature:53
     Given the to-do list is initialized             # features/steps/todo_list_steps.py:9
@@ -59,7 +242,7 @@ Feature: To-Do List Manager # features/todo_list.feature:1
       | Title         | Priority |
       | Buy groceries | High     |
       | Pay bills     | Low      |
-    When the user retrieves the task with ID 1      # features/steps/todo_list_steps.py:87
-    Then the task should have title "Buy groceries" # features/steps/todo_list_steps.py:156
-    And the task should have priority "High"        # features/steps/todo_list_steps.py:163
+    When the user retrieves the task with ID 1      # features/steps/todo_list_steps.py:88
+    Then the task should have title "Buy groceries" # features/steps/todo_list_steps.py:157
+    And the task should have priority "High"        # features/steps/todo_list_steps.py:164
 

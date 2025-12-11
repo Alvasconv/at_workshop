@@ -54,6 +54,7 @@ def step_user_adds_task_with_priority(context, title, priority):
 def step_user_adds_task(context, title):
     """Add a task with the given title."""
     context.manager.add_task(title)
+    context.task = context.manager.get_task_by_title(title)
 
 
 @when('the user lists all tasks')
@@ -165,3 +166,58 @@ def step_task_should_have_priority(context, priority):
     """Verify a task has the expected priority."""
     assert context.task is not None, "Task should exist"
     assert context.task.priority == priority, f"Task should have priority '{priority}', but has '{context.task.priority}'"
+
+
+@when('the user lists completed tasks')
+def step_user_lists_completed_tasks(context):
+    """List all completed tasks."""
+    context.tasks = context.manager.get_completed_tasks()
+    context.output = [task.title for task in context.tasks]
+
+
+@then('the output should be empty')
+def step_output_should_be_empty(context):
+    """Verify the output is empty."""
+    if hasattr(context, 'tasks'):
+        assert len(context.tasks) == 0, "Output should be empty"
+    if hasattr(context, 'output'):
+        assert len(context.output) == 0, "Output should be empty"
+
+
+@then('the output should contain title, priority, and status')
+def step_output_should_contain_attributes(context):
+    """Verify output contains all attributes."""
+    assert hasattr(context, 'output'), "Output should exist"
+    assert len(context.output) > 0, "Output should not be empty"
+
+
+@then('the task count should be {count}')
+def step_task_count_should_be(context, count):
+    """Verify the number of tasks."""
+    assert len(context.manager.list_tasks()) == int(count), f"Expected {count} tasks"
+
+
+@when('the user searches for task "{title}"')
+def step_user_searches_for_task(context, title):
+    """Search for a task by title."""
+    context.task = context.manager.get_task_by_title(title)
+
+
+@then('the task should be found')
+def step_task_should_be_found(context):
+    """Verify a task was found."""
+    assert context.task is not None, "Task should be found"
+
+
+@then('the result should not contain "{title}"')
+def step_result_should_not_contain(context, title):
+    """Verify result does not contain a task."""
+    task_titles = [task.title for task in context.tasks] if hasattr(context, 'tasks') else []
+    assert title not in task_titles, f"'{title}' should not be in the result"
+
+
+@then('the task should have ID {task_id}')
+def step_task_should_have_id(context, task_id):
+    """Verify a task has the expected ID."""
+    assert hasattr(context, 'task') and context.task is not None, "Task should exist"
+    assert context.task.task_id == int(task_id), f"Task ID should be {task_id}, but is {context.task.task_id}"

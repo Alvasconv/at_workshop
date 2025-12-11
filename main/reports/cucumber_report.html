@@ -259,24 +259,621 @@
         <div class="summary">
 
             <div class="summary-item">
-                <div class="number passed">1</div>
+                <div class="number passed">6</div>
                 <div class="label">Características</div>
             </div>
             <div class="summary-item">
-                <div class="number passed">7</div>
+                <div class="number passed">28</div>
                 <div class="label">Escenarios</div>
             </div>
             <div class="summary-item">
-                <div class="number passed">30</div>
+                <div class="number passed">117</div>
                 <div class="label">Pasos</div>
             </div>
             <div class="summary-item">
-                <div class="number passed">6/7</div>
+                <div class="number passed">22/28</div>
                 <div class="label">Escenarios Pasados</div>
             </div>
             <div class="summary-item">
-                <div class="number passed">29/30</div>
+                <div class="number passed">111/117</div>
                 <div class="label">Pasos Pasados</div>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-title">
+                <div class="feature-status"></div>
+                Add Task to To-Do List
+            </div>
+            <div class="feature-description">As a user</div>
+            <div class="feature-description">I want to add tasks to my to-do list</div>
+            <div class="feature-description">So that I can track what I need to do</div>
+            <div class="scenarios">
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        
+                        <span class="scenario-status status-unknown">✓ UNKNOWN</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step unknown">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Add a single task to empty list
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is empty</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user adds a task "Buy groceries"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the to-do list should contain "Buy groceries"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the to-do list should not be empty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Add multiple tasks
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is empty</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user adds a task "Buy groceries"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the user adds a task "Pay bills"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the user adds a task "Clean house"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the to-do list should contain "Buy groceries"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the to-do list should contain "Pay bills"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the to-do list should contain "Clean house"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Add task with priority
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is empty</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user adds a task "Fix bug" with priority "High"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the to-do list should contain "Fix bug"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-title">
+                <div class="feature-status"></div>
+                Clear To-Do List
+            </div>
+            <div class="feature-description">As a user</div>
+            <div class="feature-description">I want to clear all tasks from my to-do list</div>
+            <div class="feature-description">So that I can start fresh when needed</div>
+            <div class="scenarios">
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        
+                        <span class="scenario-status status-unknown">✓ UNKNOWN</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step unknown">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Clear list with multiple tasks
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user clears the to-do list</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the to-do list should be empty</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the task count should be 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Clear empty list
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is empty</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user clears the to-do list</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the to-do list should be empty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Clear and verify task IDs reset
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user clears the to-do list</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the user adds a task "New task"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the task should have ID 1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-title">
+                <div class="feature-status"></div>
+                Filter and Retrieve Tasks
+            </div>
+            <div class="feature-description">As a user</div>
+            <div class="feature-description">I want to filter tasks by status and retrieve specific tasks</div>
+            <div class="feature-description">So that I can focus on what I need to do</div>
+            <div class="scenarios">
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        
+                        <span class="scenario-status status-unknown">✓ UNKNOWN</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step unknown">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Get pending tasks only
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user lists pending tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the result should contain 2 tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the result should contain "Buy groceries"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the result should contain "Clean house"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the result should not contain "Pay bills"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Get completed tasks only
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user lists completed tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the result should contain 2 tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the result should contain "Pay bills"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the result should contain "Clean house"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Get task by ID
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user retrieves the task with ID 1</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the task should have title "Buy groceries"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the task should have priority "High"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Search task by title
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user searches for task "Buy groceries"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the task should be found</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the task should have title "Buy groceries"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-title">
+                <div class="feature-status"></div>
+                List All Tasks
+            </div>
+            <div class="feature-description">As a user</div>
+            <div class="feature-description">I want to see all my tasks</div>
+            <div class="feature-description">So that I can review what I need to do</div>
+            <div class="scenarios">
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        
+                        <span class="scenario-status status-unknown">✓ UNKNOWN</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step unknown">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        List tasks with different priorities
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user lists all tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the output should contain</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        List empty to-do list
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is empty</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user lists all tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the output should be empty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        List tasks displays all attributes
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user lists all tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the output should contain title, priority, and status</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-title">
+                <div class="feature-status"></div>
+                Mark Task as Completed
+            </div>
+            <div class="feature-description">As a user</div>
+            <div class="feature-description">I want to mark tasks as completed</div>
+            <div class="feature-description">So that I can track my progress</div>
+            <div class="scenarios">
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        
+                        <span class="scenario-status status-unknown">✓ UNKNOWN</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step unknown">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Mark single task as completed
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user marks task "Buy groceries" as completed</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the to-do list should show task "Buy groceries" as completed</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the task "Buy groceries" should have status "Completed"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Mark multiple tasks as completed
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user marks task "Buy groceries" as completed</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the user marks task "Pay bills" as completed</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the task "Buy groceries" should have status "Completed"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the task "Pay bills" should have status "Completed"</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">And</span>
+                            <span class="step-text">the task "Clean house" should have status "Pending"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scenario">
+                    <div class="scenario-title">
+                        Mark already completed task
+                        <span class="scenario-status status-passed">✓ PASSED</span>
+                    </div>
+                    <div class="steps">
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list is initialized</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Given</span>
+                            <span class="step-text">the to-do list contains tasks</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">When</span>
+                            <span class="step-text">the user marks task "Buy groceries" as completed</span>
+                        </div>
+                        <div class="step passed">
+                            <span class="step-keyword">Then</span>
+                            <span class="step-text">the task "Buy groceries" should have status "Completed"</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -476,7 +1073,7 @@
         </div>
 
         <footer>
-            <p>✅ Reporte generado el 11 de December, 2025 - 20:47:57</p>
+            <p>✅ Reporte generado el 11 de December, 2025 - 21:06:34</p>
             <p>Todos los tests pasaron correctamente</p>
         </footer>
     </div>

@@ -169,10 +169,12 @@ def main():
         print("2. List all tasks")
         print("3. Mark a task as completed")
         print("4. Clear all tasks")
-        print("5. Exit")
+        print("5. Get task by ID")
+        print("6. Search task by title")
+        print("7. Exit")
         print("========================================")
         
-        choice = input("Enter your choice (1-5): ").strip()
+        choice = input("Enter your choice (1-7): ").strip()
         
         if choice == "1":
             title = input("Enter task title: ").strip()
@@ -204,6 +206,41 @@ def main():
                 print("✗ Operation cancelled.")
         
         elif choice == "5":
+            try:
+                task_id = int(input("Enter the task ID: ").strip())
+                task = manager.get_task_by_id(task_id)
+                if task:
+                    print(f"\n✓ Task found:")
+                    print(f"  ID: {task.task_id}")
+                    print(f"  Title: {task.title}")
+                    print(f"  Description: {task.description}")
+                    print(f"  Priority: {task.priority}")
+                    print(f"  Status: {task.status}")
+                    print(f"  Created: {task.created_at.strftime('%Y-%m-%d %H:%M:%S')}")
+                    if task.completed_at:
+                        print(f"  Completed: {task.completed_at.strftime('%Y-%m-%d %H:%M:%S')}")
+                else:
+                    print(f"✗ Task with ID {task_id} not found.")
+            except ValueError:
+                print("✗ Invalid ID. Please enter a number.")
+        
+        elif choice == "6":
+            title = input("Enter the task title to search: ").strip()
+            task = manager.get_task_by_title(title)
+            if task:
+                print(f"\n✓ Task found:")
+                print(f"  ID: {task.task_id}")
+                print(f"  Title: {task.title}")
+                print(f"  Description: {task.description}")
+                print(f"  Priority: {task.priority}")
+                print(f"  Status: {task.status}")
+                print(f"  Created: {task.created_at.strftime('%Y-%m-%d %H:%M:%S')}")
+                if task.completed_at:
+                    print(f"  Completed: {task.completed_at.strftime('%Y-%m-%d %H:%M:%S')}")
+            else:
+                print(f"✗ Task '{title}' not found.")
+        
+        elif choice == "7":
             print("Goodbye!")
             break
         
