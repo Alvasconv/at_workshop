@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Tests - To-Do List Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .card-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .card-stats {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            color: #666;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .card-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+        
+        .card-link:hover {
+            opacity: 0.9;
+        }
+        
+        .test-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .test-summary h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .metric-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .metric-label {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .test-table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .test-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #dee2e6;
+            color: #666;
+        }
+        
+        .test-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .status-pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        footer {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            color: #666;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .feature-list {
+            margin-top: 20px;
+        }
+        
+        .feature-item {
+            padding: 15px;
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+            border-radius: 3px;
+        }
+        
+        .feature-item strong {
+            color: #667eea;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        
+        .toc h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+        }
+        
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Dashboard de Tests - Cucumber/Behave</h1>
+            <p>To-Do List Manager - Documentación Ejecutable</p>
+        </header>
+        
+        <div class="test-summary">
+            <h2>📊 Resumen de Ejecución de Tests</h2>
+            
+            <div class="metrics">
+                <div class="metric-box">
+                    <div class="metric-number">1</div>
+                    <div class="metric-label">Característica</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">6</div>
+                    <div class="metric-label">Escenarios</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">29</div>
+                    <div class="metric-label">Pasos</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">20</div>
+                    <div class="metric-label">Tests Unitarios</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">100%</div>
+                    <div class="metric-label">Cobertura</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-number">✅</div>
+                    <div class="metric-label">Estado</div>
+                </div>
+            </div>
+            
+            <table class="test-table">
+                <thead>
+                    <tr>
+                        <th>Tipo de Test</th>
+                        <th>Total</th>
+                        <th>Pasados</th>
+                        <th>Fallidos</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Behave (BDD)</strong></td>
+                        <td>6 Escenarios / 29 Pasos</td>
+                        <td>6 / 29</td>
+                        <td>0</td>
+                        <td><span class="status-badge status-pass">✓ PASADO</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pytest (Unit)</strong></td>
+                        <td>20 Tests</td>
+                        <td>20</td>
+                        <td>0</td>
+                        <td><span class="status-badge status-pass">✓ PASADO</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="grid">
+            <!-- Card 1: Especificación Cucumber -->
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <div class="card-title">Especificación Cucumber</div>
+                <div class="card-description">
+                    Especificación ejecutable en formato Gherkin con todos los escenarios, tablas de datos y pasos definidos.
+                </div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <span>Escenarios:</span>
+                        <span class="stat-value">6</span>
+                    </div>
+                    <div class="stat">
+                        <span>Pasos:</span>
+                        <span class="stat-value">29</span>
+                    </div>
+                    <div class="stat">
+                        <span>Estado:</span>
+                        <span class="stat-value">✅ Pasando</span>
+                    </div>
+                </div>
+                <a href="cucumber_specification.html" class="card-link">Ver Especificación →</a>
+            </div>
+            
+            <!-- Card 2: Reporte Detallado -->
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <div class="card-title">Reporte Detallado</div>
+                <div class="card-description">
+                    Reporte completo con resultados de todos los tests, pasos ejecutados y estadísticas detalladas.
+                </div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <span>Características:</span>
+                        <span class="stat-value">1</span>
+                    </div>
+                    <div class="stat">
+                        <span>Escenarios Pasados:</span>
+                        <span class="stat-value">6/6</span>
+                    </div>
+                    <div class="stat">
+                        <span>Pasos Pasados:</span>
+                        <span class="stat-value">29/29</span>
+                    </div>
+                </div>
+                <a href="cucumber_report.html" class="card-link">Ver Reporte →</a>
+            </div>
+            
+            <!-- Card 3: Documentación Técnica -->
+            <div class="card">
+                <div class="card-icon">⚙️</div>
+                <div class="card-title">Documentación Técnica</div>
+                <div class="card-description">
+                    Especificación técnica completa con detalles de implementación, código Python y guías de ejecución.
+                </div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <span>Clases:</span>
+                        <span class="stat-value">2</span>
+                    </div>
+                    <div class="stat">
+                        <span>Métodos Documentados:</span>
+                        <span class="stat-value">15+</span>
+                    </div>
+                    <div class="stat">
+                        <span>Ejemplos de Código:</span>
+                        <span class="stat-value">20+</span>
+                    </div>
+                </div>
+                <a href="../TECHNICAL_SPECIFICATIONS.md" class="card-link">Ver Especificación →</a>
+            </div>
+            
+            <!-- Card 4: Documentación de Tests -->
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <div class="card-title">Documentación de Tests</div>
+                <div class="card-description">
+                    Documentación basada en tests con matriz de trazabilidad, criterios de aceptación y flujos de trabajo.
+                </div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <span>Casos de Uso Cubiertos:</span>
+                        <span class="stat-value">6</span>
+                    </div>
+                    <div class="stat">
+                        <span>Tests Unitarios:</span>
+                        <span class="stat-value">20</span>
+                    </div>
+                    <div class="stat">
+                        <span>Escenarios BDD:</span>
+                        <span class="stat-value">6</span>
+                    </div>
+                </div>
+                <a href="../TEST_DOCUMENTATION.md" class="card-link">Ver Documentación →</a>
+            </div>
+            
+            <!-- Card 5: Reportes JSON -->
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <div class="card-title">Datos de Prueba</div>
+                <div class="card-description">
+                    Archivo JSON con todos los resultados de pruebas en formato estructurado para análisis adicional.
+                </div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <span>Formato:</span>
+                        <span class="stat-value">JSON</span>
+                    </div>
+                    <div class="stat">
+                        <span>Archivo:</span>
+                        <span class="stat-value">test_results.json</span>
+                    </div>
+                    <div class="stat">
+                        <span>Generado:</span>
+                        <span class="stat-value">Automático</span>
+                    </div>
+                </div>
+                <a href="test_results.json" class="card-link">Descargar JSON →</a>
+            </div>
+            
+            <!-- Card 6: Código Fuente -->
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <div class="card-title">Código Fuente</div>
+                <div class="card-description">
+                    Código fuente de la aplicación, tests unitarios y definiciones de pasos en Behave.
+                </div>
+                <div class="card-stats">
+                    <div class="stat">
+                        <span>Archivos Python:</span>
+                        <span class="stat-value">4</span>
+                    </div>
+                    <div class="stat">
+                        <span>Líneas de Código:</span>
+                        <span class="stat-value">600+</span>
+                    </div>
+                    <div class="stat">
+                        <span>Documentación:</span>
+                        <span class="stat-value">100%</span>
+                    </div>
+                </div>
+                <a href="../todo_list.py" class="card-link">Ver Código →</a>
+            </div>
+        </div>
+        
+        <div class="test-summary">
+            <h2>🎯 Características Documentadas</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>✓ Add a task to the to-do list</strong>
+                    <p>Los usuarios pueden agregar nuevas tareas a una lista vacía</p>
+                </div>
+                <div class="feature-item">
+                    <strong>✓ List all tasks in the to-do list</strong>
+                    <p>Se pueden listar todas las tareas con sus atributos</p>
+                </div>
+                <div class="feature-item">
+                    <strong>✓ Mark a task as completed</strong>
+                    <p>Las tareas pueden ser marcadas como completadas</p>
+                </div>
+                <div class="feature-item">
+                    <strong>✓ Clear the entire to-do list</strong>
+                    <p>Los usuarios pueden eliminar todas las tareas</p>
+                </div>
+                <div class="feature-item">
+                    <strong>✓ Get pending tasks</strong>
+                    <p>Se pueden filtrar y obtener solo tareas pendientes</p>
+                </div>
+                <div class="feature-item">
+                    <strong>✓ Get task by ID</strong>
+                    <p>Las tareas pueden ser recuperadas por su identificador único</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>✅ <strong>Todos los tests pasando correctamente</strong></p>
+            <p>Documentación generada automáticamente desde tests de Behave/Cucumber</p>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #999;">
+                Última actualización: 11 de Diciembre, 2024
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

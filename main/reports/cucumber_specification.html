@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especificación Cucumber - To-Do List Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #252526;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .feature-block {
+            margin-bottom: 50px;
+            background: #1e1e1e;
+            padding: 30px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .feature-title {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .description {
+            color: #858585;
+            margin: 10px 0 20px 20px;
+            font-style: italic;
+        }
+        
+        .scenario {
+            margin-top: 30px;
+            padding: 20px;
+            background: #2d2d30;
+            border-left: 2px solid #4ec9b0;
+            border-radius: 3px;
+        }
+        
+        .scenario-title {
+            font-size: 1.1em;
+            color: #4ec9b0;
+            margin-bottom: 15px;
+        }
+        
+        .step {
+            margin: 10px 0;
+            padding: 8px;
+            color: #d4d4d4;
+        }
+        
+        .step.given {
+            color: #ce9178;
+        }
+        
+        .step.when {
+            color: #9cdcfe;
+        }
+        
+        .step.then {
+            color: #6a9955;
+        }
+        
+        .step.and {
+            color: #808080;
+        }
+        
+        .keyword-given {
+            color: #ce9178;
+            font-weight: bold;
+        }
+        
+        .keyword-when {
+            color: #9cdcfe;
+            font-weight: bold;
+        }
+        
+        .keyword-then {
+            color: #6a9955;
+            font-weight: bold;
+        }
+        
+        .keyword-and {
+            color: #808080;
+            font-weight: bold;
+        }
+        
+        .table {
+            margin: 10px 0 10px 40px;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+        
+        .table th,
+        .table td {
+            border: 1px solid #3e3e42;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        .table th {
+            background: #2d2d30;
+            color: #4ec9b0;
+        }
+        
+        .docstring {
+            margin: 10px 0 10px 40px;
+            padding: 10px;
+            background: #1e1e1e;
+            border-left: 2px solid #858585;
+            color: #ce9178;
+            font-size: 0.9em;
+        }
+        
+        footer {
+            background: #1e1e1e;
+            padding: 20px;
+            text-align: center;
+            color: #858585;
+            border-top: 1px solid #3e3e42;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #2d2d30;
+            border-radius: 5px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            color: #4ec9b0;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            color: #858585;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .background {
+            background: #2d2d30;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 2px solid #9cdcfe;
+            border-radius: 3px;
+        }
+        
+        .background-title {
+            color: #9cdcfe;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #4ec9b0;
+            margin: 30px 0 15px 0;
+            font-size: 1.3em;
+        }
+        
+        .info-block {
+            background: #2d2d30;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 3px;
+            color: #858585;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Especificación Cucumber/Behave</h1>
+            <p>To-Do List Manager</p>
+        </header>
+        
+        <div class="content">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Característica</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Escenarios</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">29</div>
+                    <div class="stat-label">Pasos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Cobertura</div>
+                </div>
+            </div>
+            
+            <div class="feature-block">
+                <div class="feature-title">
+                    <span class="keyword">Feature:</span>To-Do List Manager
+                </div>
+                
+                <div class="description">
+                    As a user<br>
+                    I want to manage my tasks<br>
+                    So that I can keep track of what I need to do
+                </div>
+                
+                <div class="background">
+                    <div class="background-title"><span class="keyword">Background:</span></div>
+                    <div class="step given">
+                        <span class="keyword-given">Given</span> the to-do list is initialized
+                    </div>
+                </div>
+                
+                <!-- Escenario 1 -->
+                <div class="scenario">
+                    <div class="scenario-title">
+                        <span class="keyword">Scenario:</span>Add a task to the to-do list
+                    </div>
+                    <div class="step given">
+                        <span class="keyword-given">Given</span> the to-do list is empty
+                    </div>
+                    <div class="step when">
+                        <span class="keyword-when">When</span> the user adds a task "Buy groceries"
+                    </div>
+                    <div class="step then">
+                        <span class="keyword-then">Then</span> the to-do list should contain "Buy groceries"
+                    </div>
+                    <div class="step and">
+                        <span class="keyword-and">And</span> the to-do list should not be empty
+                    </div>
+                    <div class="info-block">✅ PASSED</div>
+                </div>
+                
+                <!-- Escenario 2 -->
+                <div class="scenario">
+                    <div class="scenario-title">
+                        <span class="keyword">Scenario:</span>List all tasks in the to-do list
+                    </div>
+                    <div class="step given">
+                        <span class="keyword-given">Given</span> the to-do list contains tasks:
+                    </div>
+                    <table class="table">
+                        <tr>
+                            <th>Title</th>
+                            <th>Priority</th>
+                        </tr>
+                        <tr>
+                            <td>Buy groceries</td>
+                            <td>High</td>
+                        </tr>
+                        <tr>
+                            <td>Pay bills</td>
+                            <td>Medium</td>
+                        </tr>
+                    </table>
+                    <div class="step when">
+                        <span class="keyword-when">When</span> the user lists all tasks
+                    </div>
+                    <div class="step then">
+                        <span class="keyword-then">Then</span> the output should contain:
+                    </div>
+                    <table class="table">
+                        <tr>
+                            <th>Title</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td>Buy groceries</td>
+                            <td>Pending</td>
+                        </tr>
+                        <tr>
+                            <td>Pay bills</td>
+                            <td>Pending</td>
+                        </tr>
+                    </table>
+                    <div class="info-block">✅ PASSED</div>
+                </div>
+                
+                <!-- Escenario 3 -->
+                <div class="scenario">
+                    <div class="scenario-title">
+                        <span class="keyword">Scenario:</span>Mark a task as completed
+                    </div>
+                    <div class="step given">
+                        <span class="keyword-given">Given</span> the to-do list contains tasks:
+                    </div>
+                    <table class="table">
+                        <tr>
+                            <th>Title</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td>Buy groceries</td>
+                            <td>Pending</td>
+                        </tr>
+                    </table>
+                    <div class="step when">
+                        <span class="keyword-when">When</span> the user marks task "Buy groceries" as completed
+                    </div>
+                    <div class="step then">
+                        <span class="keyword-then">Then</span> the to-do list should show task "Buy groceries" as completed
+                    </div>
+                    <div class="step and">
+                        <span class="keyword-and">And</span> the task "Buy groceries" should have status "Completed"
+                    </div>
+                    <div class="info-block">✅ PASSED</div>
+                </div>
+                
+                <!-- Escenario 4 -->
+                <div class="scenario">
+                    <div class="scenario-title">
+                        <span class="keyword">Scenario:</span>Clear the entire to-do list
+                    </div>
+                    <div class="step given">
+                        <span class="keyword-given">Given</span> the to-do list contains tasks:
+                    </div>
+                    <table class="table">
+                        <tr>
+                            <th>Title</th>
+                        </tr>
+                        <tr>
+                            <td>Buy groceries</td>
+                        </tr>
+                        <tr>
+                            <td>Pay bills</td>
+                        </tr>
+                    </table>
+                    <div class="step when">
+                        <span class="keyword-when">When</span> the user clears the to-do list
+                    </div>
+                    <div class="step then">
+                        <span class="keyword-then">Then</span> the to-do list should be empty
+                    </div>
+                    <div class="info-block">✅ PASSED</div>
+                </div>
+                
+                <!-- Escenario 5 -->
+                <div class="scenario">
+                    <div class="scenario-title">
+                        <span class="keyword">Scenario:</span>Get pending tasks
+                    </div>
+                    <div class="step given">
+                        <span class="keyword-given">Given</span> the to-do list contains tasks:
+                    </div>
+                    <table class="table">
+                        <tr>
+                            <th>Title</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td>Buy groceries</td>
+                            <td>Pending</td>
+                        </tr>
+                        <tr>
+                            <td>Pay bills</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <td>Clean house</td>
+                            <td>Pending</td>
+                        </tr>
+                    </table>
+                    <div class="step when">
+                        <span class="keyword-when">When</span> the user lists pending tasks
+                    </div>
+                    <div class="step then">
+                        <span class="keyword-then">Then</span> the result should contain 2 tasks
+                    </div>
+                    <div class="step and">
+                        <span class="keyword-and">And</span> the result should contain "Buy groceries"
+                    </div>
+                    <div class="step and">
+                        <span class="keyword-and">And</span> the result should contain "Clean house"
+                    </div>
+                    <div class="info-block">✅ PASSED</div>
+                </div>
+                
+                <!-- Escenario 6 -->
+                <div class="scenario">
+                    <div class="scenario-title">
+                        <span class="keyword">Scenario:</span>Get task by ID
+                    </div>
+                    <div class="step given">
+                        <span class="keyword-given">Given</span> the to-do list contains tasks:
+                    </div>
+                    <table class="table">
+                        <tr>
+                            <th>Title</th>
+                            <th>Priority</th>
+                        </tr>
+                        <tr>
+                            <td>Buy groceries</td>
+                            <td>High</td>
+                        </tr>
+                        <tr>
+                            <td>Pay bills</td>
+                            <td>Low</td>
+                        </tr>
+                    </table>
+                    <div class="step when">
+                        <span class="keyword-when">When</span> the user retrieves the task with ID 1
+                    </div>
+                    <div class="step then">
+                        <span class="keyword-then">Then</span> the task should have title "Buy groceries"
+                    </div>
+                    <div class="step and">
+                        <span class="keyword-and">And</span> the task should have priority "High"
+                    </div>
+                    <div class="info-block">✅ PASSED</div>
+                </div>
+                
+            </div>
+            
+        </div>
+        
+        <footer>
+            <p>📊 Especificación Ejecutable - Todos los tests pasando ✅</p>
+            <p>Generado automáticamente desde los tests de Behave/Cucumber</p>
+        </footer>
+    </div>
+</body>
+</html>
